@@ -504,3 +504,20 @@ panel("CS Studios","Checking your access…");signin();
 db.doc("calls/current").onSnapshot(d=>{call=d.exists?d.data():null;ring()},fail);
 for(const k of [...Object.keys(S).filter(k=>S[k].f),"messages","groups","status"])(k=="messages"?db.collection(k).orderBy("at","desc").limit(100):db.collection(k)).onSnapshot(s=>{const v=s.docs.map(x=>({...x.data(),id:x.id}));if(k=="status"){statuses=v;for(const o of v)if(Date.now()-o.at>864e5)db.doc("status/"+o.id).delete().catch(()=>{})}else if(k=="groups")groups=v;else data[k]=v;if(k=="messages")alertNew(v);render()},fail)})();
 </script></body></html>
+  <!-- Your existing website content is above this line -->
+
+  <h2>1. Live Team Messages (Everyone Sees What You Post)</h2>
+  <iframe 
+    src="https://tlk.io" 
+    style="width: 100%; height: 400px; border: 1px solid #ccc; border-radius: 8px;">
+  </iframe>
+
+  <h2>2. Live Team Video & Voice Call</h2>
+  <iframe 
+    src="https://jit.si" 
+    style="width: 100%; height: 450px; border: 1px solid #ccc; border-radius: 8px;" 
+    allow="camera; microphone; fullscreen; display-capture">
+  </iframe>
+
+</body>
+</html>
